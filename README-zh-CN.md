@@ -11,7 +11,7 @@
 
 > 让你的 AI 编程助手获得通往外汇市场的实时窗口。
 
-一个 Model Context Protocol（模型上下文协议）服务器，让 **Claude Code**、**Cursor**、**Claude Desktop**、**Windsurf** 以及任何其他 MCP 兼容客户端都能从 [AllRatesToday API](https://allratestoday.com) 获取实时货币汇率、历史数据和多币种查询。
+一个 Model Context Protocol（模型上下文协议）服务器，让 **Claude Code**、**Cursor**、**Claude Desktop**、**Windsurf** 以及任何其他 MCP 兼容客户端都能从 [AllRatesToday API](https://allratestoday.com/zh/) 获取实时货币汇率、历史数据和多币种查询。
 
 接入后，AI 助手可以直接回答这类问题：
 
@@ -65,9 +65,9 @@
 
 ## 获取 API 密钥（免费）
 
-未设置 `ALLRATES_API_KEY` 时，服务器以**无密钥模式**启动并照常运行（`get_exchange_rate` 返回央行官方汇率），不会退出。免费密钥共 300 次请求（终身额度，不会每月重置）— **无需信用卡**。所有历史与按日期查询的数据（中间价历史、时间点查询、按日期的官方汇率表与参考汇率表）均需要付费套餐；免费密钥与试用密钥会收到 `403 historical_requires_paid_plan`。
+未设置 `ALLRATES_API_KEY` 时，服务器以**无密钥模式**启动并照常运行（`get_exchange_rate` 返回央行官方汇率），不会退出。免费密钥**无需信用卡**。所有历史与按日期查询的数据（中间价历史、时间点查询、按日期的官方汇率表与参考汇率表）均需要付费套餐；免费密钥与试用密钥会收到 `403 historical_requires_paid_plan`。
 
-1. 访问 [allratestoday.com/register](https://allratestoday.com/register) 注册（30 秒完成）
+1. 访问 [allratestoday.com/zh/register](https://allratestoday.com/zh/register/) 注册（30 秒完成）
 2. 验证邮箱
 3. 在控制台复制密钥（格式形如 `art_live_xxxxx`）
 4. 在下方配置中将其设为 `ALLRATES_API_KEY`
@@ -126,7 +126,7 @@ claude mcp env allratestoday ALLRATES_API_KEY=art_live_xxxxx
 }
 ```
 
-重启 Cursor，4 个工具应当出现在 MCP 工具选择器中。
+重启 Cursor，9 个工具应当出现在 MCP 工具选择器中。
 
 ### Claude Desktop
 
@@ -357,7 +357,7 @@ npx @modelcontextprotocol/inspector npx -y @allratestoday/mcp-server
 
 ## 套餐
 
-提供免费套餐与付费套餐。当前配额详见 [allratestoday.com/pricing](https://allratestoday.com/pricing)。免费套餐（300 次终身额度）与试用密钥只提供最新汇率；历史与按日期查询的数据仅限付费套餐。
+提供免费套餐与付费套餐。当前配额详见 [allratestoday.com/zh/pricing](https://allratestoday.com/zh/pricing/)。免费套餐与试用密钥只提供最新汇率；历史与按日期查询的数据仅限付费套餐。
 
 ---
 
@@ -367,7 +367,7 @@ npx @modelcontextprotocol/inspector npx -y @allratestoday/mcp-server
 |---|---|---|
 | 客户端提示"MCP 服务器启动失败"或显示红点 | 与密钥无关（0.5.0 起无密钥也能启动），通常是 `npx` 无法访问 npm 或 Node 版本低于 18 | 在终端运行 `npx -y @allratestoday/mcp-server` 查看 stderr |
 | 工具显示出来，但每次调用都返回 "Invalid AllRatesToday API key" | 密钥格式错误（前缀缺失、被截断、或已撤销） | 在控制台重新复制完整密钥 |
-| 工具返回 "AllRatesToday API quota exceeded" | 额度已用完 — 免费套餐为 300 次终身额度，不会重置 | 在 [/pricing](https://allratestoday.com/pricing) 升级套餐 |
+| 工具返回 "AllRatesToday API quota exceeded" | 套餐额度已用完 | 在 [/pricing](https://allratestoday.com/pricing) 升级套餐 |
 | 历史工具返回 "Bad request" | period 参数无效或货币代码错误 | period 必须为 `1d`/`7d`/`30d`/`1y`；货币代码必须为 3 个字母 |
 | 服务器启动了但客户端始终看不到工具 | 客户端未在配置变更后重新加载 | 完全退出（不仅是关闭窗口）然后重新打开客户端 |
 | 直接运行 `npx` 时进程一直挂起 | 服务器在等待 MCP 客户端连接 — 这是正常行为 | 不要从 shell 直接运行；让 MCP 客户端启动它 |
@@ -488,7 +488,17 @@ package.json      # npm 元数据、依赖、脚本
 - **API 相关问题**：[support@allratestoday.com](mailto:support@allratestoday.com)
 - **Bug 反馈**：[github.com/AllRates-Today/mcp-server/issues](https://github.com/AllRates-Today/mcp-server/issues)
 - **MCP 协议问题**：[modelcontextprotocol.io](https://modelcontextprotocol.io) — 协议官方文档
-- **状态/可用性**：[allratestoday.com](https://allratestoday.com)（状态页正在搭建中）
+- **状态/可用性**：[allratestoday.com/status](https://allratestoday.com/status)
+
+---
+
+## 相关链接
+
+- [AllRatesToday 中文官网](https://allratestoday.com/zh/)
+- [汇率 API](https://allratestoday.com/zh/exchange-rate-api/) · [API 文档](https://allratestoday.com/zh/docs/) · [套餐与价格](https://allratestoday.com/zh/pricing/)
+- [央行官方汇率 API](https://allratestoday.com/zh/central-bank-rates-api/) · [中国人民银行人民币汇率中间价](https://allratestoday.com/zh/central-bank-rates-api/pboc/) · [国家外汇管理局折算率](https://allratestoday.com/zh/central-bank-rates-api/safe/)
+- [税务与海关汇率 API](https://allratestoday.com/zh/tax-authority-rates-api/) · [中国海关计征汇率](https://allratestoday.com/zh/tax-authority-rates-api/gacc/)
+- [中国内地银行外汇牌价 API](https://allratestoday.com/zh/bank-exchange-rate-api/cn/) · [香港银行外汇牌价 API](https://allratestoday.com/zh/bank-exchange-rate-api/hk/)
 
 ---
 
