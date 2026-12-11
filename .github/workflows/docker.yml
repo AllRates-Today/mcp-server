@@ -1,7 +1,8 @@
 name: Docker
 
 # Publishes docker.io/<DOCKERHUB_USERNAME>/allratestoday-mcp.
-# Needs repo variable DOCKERHUB_USERNAME and repo secret DOCKERHUB_TOKEN.
+# Needs repo variable DOCKERHUB_USERNAME and repo secret DOCKERHUB_TOKEN (read, write, delete:
+# Docker Hub wants that scope for the page text, which comes from .github/dockerhub.md).
 on:
   release:
     types: [published]
@@ -42,3 +43,15 @@ jobs:
           tags: |
             ${{ vars.DOCKERHUB_USERNAME }}/allratestoday-mcp:latest
             ${{ vars.DOCKERHUB_USERNAME }}/allratestoday-mcp:${{ steps.v.outputs.version }}
+      - name: Update the Docker Hub page
+        env:
+          HUB_USER: ${{ vars.DOCKERHUB_USERNAME }}
+          HUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          jwt=$(jq -n '{identifier: env.HUB_USER, secret: env.HUB_TOKEN}' \
+            | curl -fsS -H 'Content-Type: application/json' -d @- https://hub.docker.com/v2/auth/token | jq -r .access_token)
+          echo "::add-mask::$jwt"
+          jq -n --rawfile full .github/dockerhub.md \
+            '{description: "MCP server for official and live exchange rates from AllRatesToday", full_description: $full}' \
+            | curl -fsS -o /dev/null -X PATCH -H "Authorization: Bearer $jwt" -H 'Content-Type: application/json' -d @- \
+              "https://hub.docker.com/v2/repositories/$HUB_USER/allratestoday-mcp/"
