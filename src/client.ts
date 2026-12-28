@@ -29,7 +29,7 @@ export class NeedsKeyError extends AllRatesTodayError {
   constructor(what: string, paid = false) {
     super(
       paid
-        ? `${what} needs an AllRatesToday API key on a paid plan (from €4.99/month; free and trial ` +
+        ? `${what} needs an AllRatesToday API key on the Medium plan or higher (from €9.99/month; free and trial ` +
             'keys get 403 for historical rates and dated tables) — see https://allratestoday.com/pricing, ' +
             "then set ALLRATES_API_KEY in this MCP server's config and restart. Latest rates and the latest " +
             'official tables need no paid plan.'
@@ -114,7 +114,7 @@ export class AllRatesTodayClient {
   /**
    * Daily Reference Rate: one never-revised mid-market table per business day,
    * fixed at 16:00 London (median of samples in a 5-minute window). Latest
-   * table and single pairs are keyless; a dated table needs a paid-plan key.
+   * table and single pairs are keyless; a dated table needs a Medium-plan key or higher.
    */
   getReferenceRate(params: { source?: string; target?: string; date?: string } = {}) {
     if (Boolean(params.source) !== Boolean(params.target)) {
@@ -282,7 +282,7 @@ export class AllRatesTodayClient {
   /**
    * Latest OFFICIAL table published by a central bank or tax authority, or one
    * pair from it (cross-computed inside the bank's own table when not published
-   * directly, flagged `derived`). Keyless; a dated table needs a paid-plan key.
+   * directly, flagged `derived`). Keyless; a dated table needs a Medium-plan key or higher.
    */
   getOfficialRates(bank: string, params: { date?: string; source?: string; target?: string } = {}) {
     const code = bank.trim().toLowerCase();

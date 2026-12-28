@@ -103,7 +103,7 @@ test('keyless metered tools explain how to get a free key, without calling out',
   });
   await assert.rejects(
     () => client.getHistoricalRates('USD', 'EUR', '7d'),
-    /needs an AllRatesToday API key on a paid plan[\s\S]*pricing/,
+    /needs an AllRatesToday API key on the Medium plan or higher[\s\S]*pricing/,
   );
   await assert.rejects(
     () => client.getAuthenticatedRates({ source: 'USD', target: 'EUR' }),
@@ -111,7 +111,7 @@ test('keyless metered tools explain how to get a free key, without calling out',
   );
   await assert.rejects(
     () => client.getAuthenticatedRates({ source: 'USD', target: 'EUR', time: '2025-03-14T12:00:00Z' }),
-    /Point-in-time rates needs an AllRatesToday API key on a paid plan/,
+    /Point-in-time rates needs an AllRatesToday API key on the Medium plan or higher/,
   );
 });
 
@@ -238,14 +238,14 @@ test('keyless getRate does not swallow non-404 upstream errors', async () => {
   assert.equal(calls.length, 1);
 });
 
-test('keyless dated official/reference tables say a paid plan is needed', async () => {
+test('keyless dated official/reference tables say the Medium plan is needed', async () => {
   const client = new AllRatesTodayClient({
     fetchImpl: () => {
       throw new Error('should not be called');
     },
   });
-  await assert.rejects(() => client.getOfficialRates('ecb', { date: '2026-09-01' }), /paid plan/);
-  await assert.rejects(() => client.getReferenceRate({ date: '2026-09-01' }), /paid plan/);
+  await assert.rejects(() => client.getOfficialRates('ecb', { date: '2026-09-01' }), /Medium plan/);
+  await assert.rejects(() => client.getReferenceRate({ date: '2026-09-01' }), /Medium plan/);
 });
 
 test('getBankRates calls the keyed bank-rates path with uppercased ccy', async () => {

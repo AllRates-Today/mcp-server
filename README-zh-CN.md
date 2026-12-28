@@ -65,7 +65,7 @@
 
 ## 获取 API 密钥（免费）
 
-未设置 `ALLRATES_API_KEY` 时，服务器以**无密钥模式**启动并照常运行（`get_exchange_rate` 返回央行官方汇率），不会退出。免费密钥**无需信用卡**。所有历史与按日期查询的数据（中间价历史、时间点查询、按日期的官方汇率表与参考汇率表）均需要付费套餐；免费密钥与试用密钥会收到 `403 historical_requires_paid_plan`。
+未设置 `ALLRATES_API_KEY` 时，服务器以**无密钥模式**启动并照常运行（`get_exchange_rate` 返回央行官方汇率），不会退出。免费密钥**无需信用卡**。所有历史与按日期查询的数据（中间价历史、时间点查询、按日期的官方汇率表与参考汇率表）均需要 Medium 及以上套餐；免费密钥与试用密钥会收到 `403 historical_requires_paid_plan`。
 
 1. 访问 [allratestoday.com/zh/register](https://allratestoday.com/zh/register/) 注册（30 秒完成）
 2. 验证邮箱
@@ -224,7 +224,7 @@ npx @modelcontextprotocol/inspector npx -y @allratestoday/mcp-server
 
 ## 工具说明
 
-以下仅列出 4 个核心工具（完整的 9 个工具见[英文 README](./README.md#-tools-reference)）。`get_historical_rates` 与 `get_rates_authenticated` 需要 `ALLRATES_API_KEY`：`get_rates_authenticated` 的最新汇率免费密钥即可，`get_historical_rates` 及带 `time` 的查询需要付费套餐；`get_exchange_rate` 与 `list_currencies` 无密钥也可使用。
+以下仅列出 4 个核心工具（完整的 9 个工具见[英文 README](./README.md#-tools-reference)）。`get_historical_rates` 与 `get_rates_authenticated` 需要 `ALLRATES_API_KEY`：`get_rates_authenticated` 的最新汇率免费密钥即可，`get_historical_rates` 及带 `time` 的查询需要 Medium 及以上套餐；`get_exchange_rate` 与 `list_currencies` 无密钥也可使用。
 
 ### `get_exchange_rate`
 
@@ -251,7 +251,7 @@ npx @modelcontextprotocol/inspector npx -y @allratestoday/mcp-server
 
 ### `get_historical_rates`
 
-某币种对在固定周期内的历史时间序列数据。需要付费套餐的 API 密钥（免费密钥与试用密钥返回 403）。
+某币种对在固定周期内的历史时间序列数据。需要 Medium 及以上套餐的 API 密钥（免费密钥与试用密钥返回 403）。
 
 **输入参数**
 
@@ -301,7 +301,7 @@ npx @modelcontextprotocol/inspector npx -y @allratestoday/mcp-server
 |---|---|---|---|
 | `source` | string | 是 | 源货币代码 |
 | `target` | string | 是 | 一个或多个目标货币代码，逗号分隔（`EUR,GBP,JPY`） |
-| `time` | string（ISO 8601） | 否 | 历史时间点（付费套餐） |
+| `time` | string（ISO 8601） | 否 | 历史时间点（Medium 及以上套餐） |
 | `group` | string | 否 | `hour` / `day` / `week` / `month` 之一 |
 
 **调用示例**
@@ -357,7 +357,7 @@ npx @modelcontextprotocol/inspector npx -y @allratestoday/mcp-server
 
 ## 套餐
 
-提供免费套餐与付费套餐。当前配额详见 [allratestoday.com/zh/pricing](https://allratestoday.com/zh/pricing/)。免费套餐与试用密钥只提供最新汇率；历史与按日期查询的数据仅限付费套餐。
+提供免费套餐与付费套餐。当前配额详见 [allratestoday.com/zh/pricing](https://allratestoday.com/zh/pricing/)。免费套餐与试用密钥只提供最新汇率；历史与按日期查询的数据仅限 Medium 及以上套餐。
 
 ---
 

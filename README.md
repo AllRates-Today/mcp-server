@@ -34,14 +34,14 @@ After installation, your assistant can answer questions like:
 
 ## ⚖️ Mid-market vs official central-bank rates
 
-With a key, `get_exchange_rate`, `get_historical_rates` and `get_rates_authenticated` return a **mid-market rate**, refreshed every ~60 seconds — the right number for price display, conversion, and anything that should track the market. It is *not* the official rate a tax authority or auditor may require. For those, call **`get_official_rates`**: the latest table published by any of [141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/) (ECB, Fed, HMRC, US Treasury, Swiss BAZG, …), fixed once published and carrying the institution's own `rate_date`, no key needed. `list_central_banks` gives the codes. Dated official tables (a past `date`) need an API key on a **paid plan** — a free key gets `403 Historical central bank rates require a paid plan`. Mid-market history (`get_historical_rates`, and `time` on `get_rates_authenticated`) is paid-plan too — free and trial keys get `403`. See the [central bank REST API](https://allratestoday.com/docs/#central-bank) and [per-bank npm SDKs](https://allratestoday.com/central-bank-rates-api/). The two can diverge by several percent, so pick by use case, not convenience.
+With a key, `get_exchange_rate`, `get_historical_rates` and `get_rates_authenticated` return a **mid-market rate**, refreshed every ~60 seconds — the right number for price display, conversion, and anything that should track the market. It is *not* the official rate a tax authority or auditor may require. For those, call **`get_official_rates`**: the latest table published by any of [141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/) (ECB, Fed, HMRC, US Treasury, Swiss BAZG, …), fixed once published and carrying the institution's own `rate_date`, no key needed. `list_central_banks` gives the codes. Dated official tables (a past `date`) need an API key on the **Medium plan or higher** — a free key gets `403 Historical central bank rates require a paid plan`. Mid-market history (`get_historical_rates`, and `time` on `get_rates_authenticated`) needs the Medium plan or higher too — free and trial keys get `403`. See the [central bank REST API](https://allratestoday.com/docs/#central-bank) and [per-bank npm SDKs](https://allratestoday.com/central-bank-rates-api/). The two can diverge by several percent, so pick by use case, not convenience.
 
 ## 🔑 Get your API key (free)
 
 A key unlocks **real-time mid-market rates across 160+ currencies** and
 multi-target lookups. The free tier is enough for development and trying it out — **no credit card required**.
 Historical series, point-in-time lookups and dated official and reference-rate
-tables need a paid plan from €4.99/month.
+tables need the Medium plan or higher, from €9.99/month.
 
 1. Register at [allratestoday.com/register](https://allratestoday.com/register) — 30 seconds
 2. Verify your email
@@ -61,10 +61,10 @@ Install it with no configuration at all and it starts, connects, and answers:
 | `get_exchange_rate` | ✅ | An **official central-bank rate**: the ECB reference table first, else the central bank that issues the target or source currency (USD/GBP → Bank of England, USD/INR → Reserve Bank of India). The response carries `bank`, `rate_date`, `derived` and a note saying so, so the assistant never passes it off as a live quote. Only pairs one bank publishes, or their inverses (flagged `derived: true`), work keyless; other crosses are refused with a pointer to the key. |
 | `list_currencies` | ✅ | All 160+ supported ISO 4217 codes. |
 | `list_central_banks` | ✅ | Codes, names and latest publication date of all [141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/). |
-| `get_official_rates` | ✅ | Latest **official table** (or one pair) published by any of them. A dated table needs a paid-plan key. |
-| `get_reference_rate` | ✅ | The **Daily Reference Rate**: one never-revised table per business day, fixed at 16:00 London. A past date needs a paid-plan key. |
+| `get_official_rates` | ✅ | Latest **official table** (or one pair) published by any of them. A dated table needs a Medium-plan key or higher. |
+| `get_reference_rate` | ✅ | The **Daily Reference Rate**: one never-revised table per business day, fixed at 16:00 London. A past date needs a Medium-plan key or higher. |
 | `request_trial_key` | ✅ | Self-issues a 100-call, 7-day key with no account and adopts it for the session. |
-| `get_historical_rates` | 🔑 | Returns one sentence explaining how to get a key. Needs a paid plan. |
+| `get_historical_rates` | 🔑 | Returns one sentence explaining how to get a key. Needs the Medium plan or higher. |
 | `get_rates_authenticated` | 🔑 | Same. |
 
 The keyless path reads the open, edge-cached `/api/open/central-bank/{bank}`
@@ -237,7 +237,7 @@ If this works but your client doesn't, the problem is the client's config (path 
 - [`get_reference_rate`](#get_reference_rate) — the Daily Reference Rate, one fixed mid-market table per business day (16:00 London)
 - [`request_trial_key`](#request_trial_key) — self-issue a 100-call, 7-day trial key, no account needed
 
-`get_historical_rates`, `get_rates_authenticated` and `get_bank_rates` require `ALLRATES_API_KEY`; the other six of the nine work keyless. History (`get_historical_rates`, and `time` on `get_rates_authenticated`) needs a paid plan.
+`get_historical_rates`, `get_rates_authenticated` and `get_bank_rates` require `ALLRATES_API_KEY`; the other six of the nine work keyless. History (`get_historical_rates`, and `time` on `get_rates_authenticated`) needs the Medium plan or higher.
 
 ---
 
@@ -281,7 +281,7 @@ Current mid-market rate between two currencies.
 
 ### `get_historical_rates`
 
-Time-series data points for a currency pair over a fixed period. Needs an API key on a paid plan (free and trial keys get a 403).
+Time-series data points for a currency pair over a fixed period. Needs an API key on the Medium plan or higher (free and trial keys get a 403).
 
 **Input**
 
@@ -332,7 +332,7 @@ Multiple targets in one call, with optional historical timestamp or grouping win
 |---|---|---|---|
 | `source` | string | yes | Source currency code |
 | `target` | string | yes | One or more codes, comma-separated (`EUR,GBP,JPY`) |
-| `time` | string (ISO 8601) | no | Historical point in time (paid plans) |
+| `time` | string (ISO 8601) | no | Historical point in time (Medium plan and up) |
 | `group` | string | no | One of `hour`, `day`, `week`, `month` |
 
 **Example call**
@@ -406,7 +406,7 @@ The fixed, citable rate an institution published — for invoices, VAT and tax r
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `bank` | string | yes | Source code from `list_central_banks`, e.g. `ecb`, `fed`, `boe`, `rbi`, `hmrc` |
-| `date` | string | no | `YYYY-MM-DD`. Omit for the latest table (keyless). Needs an API key on a **paid plan** — a free key gets `403 Historical central bank rates require a paid plan`. Weekends/holidays roll back to the last published date. |
+| `date` | string | no | `YYYY-MM-DD`. Omit for the latest table (keyless). Needs an API key on the **Medium plan or higher** — a free key gets `403 Historical central bank rates require a paid plan`. Weekends/holidays roll back to the last published date. |
 | `source` | string | no | With `target`, narrows to one pair |
 | `target` | string | no | With `source`, narrows to one pair |
 
@@ -443,7 +443,7 @@ AllRatesToday's **Daily Reference Rate**: the per-currency median of samples tak
 |---|---|---|---|
 | `source` | string | no | With `target`, narrows to one pair (crossed via USD, flagged `derived`) |
 | `target` | string | no | See above |
-| `date` | string | no | Past business day `YYYY-MM-DD` (API key on a paid plan). Omit for the latest table |
+| `date` | string | no | Past business day `YYYY-MM-DD` (API key on the Medium plan or higher). Omit for the latest table |
 
 **Output** — `{ rate_date, base, time, rates }` for the table, or `{ rate_date, source, target, rate, derived }` for a pair, plus `method` and `disclaimer`. Keyless for the latest table. Docs: https://allratestoday.com/reference-rate/
 
@@ -480,14 +480,14 @@ Self-issues an API key with 100 lifetime calls, valid 7 days, with no account an
 
 | Variable | Default | Required | Purpose |
 |---|---|---|---|
-| `ALLRATES_API_KEY` | — | no | Your API key, sent as `Authorization: Bearer`. Unset ⇒ keyless mode (see above); set ⇒ real-time rates and multi-target lookups (the historical tools need a paid-plan key). |
+| `ALLRATES_API_KEY` | — | no | Your API key, sent as `Authorization: Bearer`. Unset ⇒ keyless mode (see above); set ⇒ real-time rates and multi-target lookups (the historical tools need a Medium-plan key or higher). |
 | `ALLRATES_BASE_URL` | `https://allratestoday.com/api` | no | Override for self-hosted or staging deployments. |
 
 Set these in your MCP client's config (in the `env` block) — not in your shell — because MCP servers are launched as subprocesses with isolated environments.
 
 ## 💳 Plans
 
-A free tier and paid plans are available — see [allratestoday.com/pricing](https://allratestoday.com/pricing) for current quotas. The free tier covers real-time rates and multi-target lookups. All history and dated rates — mid-market history, point-in-time lookups, dated official and reference-rate tables — need a paid plan (free and trial keys get `403 historical_requires_paid_plan`). The Official Rates plan covers official central-bank and tax-authority rates only (no market rates).
+A free tier and paid plans are available — see [allratestoday.com/pricing](https://allratestoday.com/pricing) for current quotas. The free tier covers real-time rates and multi-target lookups. All history and dated rates — mid-market history, point-in-time lookups, dated official and reference-rate tables — need the Medium plan or higher (free and trial keys get `403 historical_requires_paid_plan`). The Official Rates plan covers official central-bank and tax-authority rates only (no market rates).
 
 ## 🛠️ Troubleshooting
 
@@ -496,7 +496,7 @@ A free tier and paid plans are available — see [allratestoday.com/pricing](htt
 | Client shows "MCP server failed to start" or red dot | Not a missing key — 0.5.0+ starts fine without one. Usually `npx` cannot reach the registry, or Node is older than 18 | Run `npx -y @allratestoday/mcp-server` in a shell and read stderr |
 | Rates look like yesterday's, response mentions "keyless mode" | No key set, so answers come from an official central-bank table (see `bank` and `rate_date`) | Set `ALLRATES_API_KEY` for real-time mid-market rates |
 | `No keyless official source covers X/Y` | Keyless mode, and no single central bank publishes that pair or its inverse | Set `ALLRATES_API_KEY` (free) |
-| `HTTP 403 — Historical rates require a paid plan` | `get_historical_rates`, or `time` on `get_rates_authenticated`, on a free or trial key | Upgrade at /pricing — history is paid-only |
+| `HTTP 403 — Historical rates require a paid plan` | `get_historical_rates`, or `time` on `get_rates_authenticated`, on a free or trial key | Upgrade at /pricing — history is on the Medium plan and up |
 | `HTTP 403 — Historical central bank rates require a paid plan` | `date` given to `get_official_rates` / `get_reference_rate` on a free key | Omit `date` for the latest table, or upgrade at /pricing |
 | Every call returns "Invalid AllRatesToday API key" | Key is malformed (missing prefix, truncated, or revoked) | Copy a fresh key from the dashboard |
 | Tools return "AllRatesToday API quota exceeded" | Quota used up — the free tier does not reset; paid plans are monthly | Upgrade at [/pricing](https://allratestoday.com/pricing) |

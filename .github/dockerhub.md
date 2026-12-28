@@ -27,7 +27,7 @@ The server talks over stdin and stdout, so keep the `-i` flag. It opens no ports
 - What was the latest ECB rate for the Polish zloty?
 - Which rate does HMRC use for US dollars this month?
 
-Historical rates need a paid plan.
+Historical rates need the Medium plan or higher.
 
 ## Tools
 

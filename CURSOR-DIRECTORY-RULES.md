@@ -48,7 +48,7 @@ ALLRATES_API_KEY=art_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 - **Single live pair** → `GET /api/v1/rates?source=USD&target=EUR` (free key or above).
 - **Multiple targets in one call** → `GET /api/v1/rates?source=USD&target=EUR,GBP,JPY`.
   Prefer one multi-target call over N single calls — it costs one request, not N.
-- **Historical / time series** → add `from`, `to`, and `group=day|week|month`. **Paid plans only** —
+- **Historical / time series** → add `from`, `to`, and `group=day|week|month`. **Medium plan and up only** —
   free and trial keys get `403 historical_requires_paid_plan`; one request spans at most 366 days.
 - **List supported currencies** → `GET /api/v1/symbols` → `{ currencies: [{ code, name, symbol }] }`.
 - Send the API key as a bearer token: `Authorization: Bearer art_live_…`.
@@ -75,7 +75,7 @@ let syms   = client.symbols()?;                                    // supported 
 ```
 
 - Methods: `latest`, `for_date`, `time_series`, `convert`, `get_rate`,
-  `get_historical_rates`, `symbols` (`for_date`, `time_series` and `get_historical_rates` need a paid plan). Construct the client once and reuse it.
+  `get_historical_rates`, `symbols` (`for_date`, `time_series` and `get_historical_rates` need the Medium plan or higher). Construct the client once and reuse it.
 
 **JS/TS, Python, PHP, Go, etc.** — there is no first-party package for these yet. Call the
 REST API directly (key stays server-side), or use the MCP server (next section) for AI agents:
@@ -110,8 +110,8 @@ Exposed tools:
 | Tool | Purpose |
 |---|---|
 | `get_exchange_rate` | Current mid-market rate between two currencies (`source`, `target`) |
-| `get_historical_rates` | Historical data for a pair over `1d` / `7d` / `30d` / `1y` (paid-plan key) |
-| `get_rates_authenticated` | Multi-target rates, optional point-in-time `time` (paid plan) and grouping |
+| `get_historical_rates` | Historical data for a pair over `1d` / `7d` / `30d` / `1y` (Medium-plan key or higher) |
+| `get_rates_authenticated` | Multi-target rates, optional point-in-time `time` (Medium plan and up) and grouping |
 | `list_currencies` | List all 160+ supported currencies |
 
 - Restart Cursor after editing `mcp.json`. Verified working with Cursor 0.40+.
@@ -156,7 +156,7 @@ Exposed tools:
 - A **visible attribution link** is appreciated:
   `<a href="https://allratestoday.com">Rates by AllRatesToday</a>`.
 - The keyed `/api/v1/*` endpoints send **no CORS headers** — call them from your own backend.
-  Real-time rates need a free key; history and dated rates need a paid plan.
+  Real-time rates need a free key; history and dated rates need the Medium plan or higher.
   See https://allratestoday.com/open-api/.
 
 ### Plans
