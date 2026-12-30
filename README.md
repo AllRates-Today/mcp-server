@@ -58,10 +58,10 @@ Install it with no configuration at all and it starts, connects, and answers:
 
 | Tool | Keyless | What you get |
 |---|---|---|
-| `get_exchange_rate` | ✅ | An **official central-bank rate**: the ECB reference table first, else the central bank that issues the target or source currency (USD/GBP → Bank of England, USD/INR → Reserve Bank of India). The response carries `bank`, `rate_date`, `derived` and a note saying so, so the assistant never passes it off as a live quote. Only pairs one bank publishes, or their inverses (flagged `derived: true`), work keyless; other crosses are refused with a pointer to the key. |
+| `get_exchange_rate` | ✅ | An **official central-bank rate**: the ECB reference table first, else the central bank that issues the target or source currency (USD/GBP → Bank of England). The response carries `bank`, `rate_date`, `derived` and a note saying so, so the assistant never passes it off as a live quote. Only pairs one bank publishes, or their inverses (flagged `derived: true`), work keyless; other crosses are refused with a pointer to the key. |
 | `list_currencies` | ✅ | All 160+ supported ISO 4217 codes. |
 | `list_central_banks` | ✅ | Codes, names and latest publication date of all [141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/). |
-| `get_official_rates` | ✅ | Latest **official table** (or one pair) published by any of them. A dated table needs a Medium-plan key or higher. |
+| `get_official_rates` | some sources | Latest **official table** (or one pair) published by any of them. A free key covers every source; tax and customs sources and some central banks (such as the RBI) need one. A dated table needs a Medium-plan key or higher. |
 | `get_reference_rate` | ✅ | The **Daily Reference Rate**: one never-revised table per business day, fixed at 16:00 London. A past date needs a Medium-plan key or higher. |
 | `request_trial_key` | ✅ | Self-issues a 100-call, 7-day key with no account and adopts it for the session. |
 | `get_historical_rates` | 🔑 | Returns one sentence explaining how to get a key. Needs the Medium plan or higher. |
