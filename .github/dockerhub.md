@@ -47,3 +47,5 @@ Both run on amd64 and arm64.
 - [API docs](https://allratestoday.com/docs/)
 - [All official sources](https://allratestoday.com/central-bank-rates-api/institutions/)
 - [Source code](https://github.com/AllRates-Today/mcp-server) (MIT)
+
+<sub>AllRatesToday is a trading name of ALLRATESTODAY LIMITED, registered in England and Wales, company number 17660007.</sub>
