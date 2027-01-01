@@ -605,3 +605,5 @@ Recent changes. Full history: [GitHub Releases](https://github.com/AllRates-Toda
 ## 📜 License
 
 MIT — see [LICENSE](./LICENSE).
+
+<sub>AllRatesToday is a trading name of ALLRATESTODAY LIMITED, registered in England and Wales, company number 17660007.</sub>
